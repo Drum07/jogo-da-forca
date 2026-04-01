@@ -42,10 +42,32 @@ function chutar() {
   if (!jogoAtivo) return;
 
   const input = document.getElementById("letra");
-  const letra = input.value.toLowerCase();
+  const chute = input.value.toLowerCase().trim();
   input.value = "";
 
-  if (!letra || usadas.includes(letra)) return;
+  if (!chute) return;
+
+  
+  // chute de palavra inteira
+if (chute.length > 1) {
+  if (chute === palavraSecreta) {
+    palavraOculta = palavraSecreta.split("");
+    pontos++;
+    jogoAtivo = false;
+    document.getElementById("mensagem").innerText =
+      " Você acertou a palavra inteira! +1 ponto";
+  } else {
+    tentativas--;
+    document.getElementById("mensagem").innerText =
+      " Palavra incorreta!";
+  }
+
+  atualizarTela();
+  return;
+}
+  const letra = chute;
+
+  if (usadas.includes(letra)) return;
 
   usadas.push(letra);
 
@@ -71,14 +93,12 @@ function chutar() {
 
   atualizarTela();
 
-
   if (tentativas === 0) {
     jogoAtivo = false;
     document.getElementById("mensagem").innerText =
       " Você perdeu! Palavra: " + palavraSecreta;
   }
 
-  
   if (!palavraOculta.includes("_")) {
     jogoAtivo = false;
     pontos++;
