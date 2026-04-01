@@ -11,4 +11,4 @@ O jogo verifica:
 Se a letra estiver na palavra → ela aparece
 Se não estiver → você perde uma tentativa
 Você tem 6 tentativas no total
-!----------------------------!
+!-----------------------! .
