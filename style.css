@@ -1,0 +1,70 @@
+body {
+  font-family: Arial;
+  text-align: center;
+  color: white;
+
+  height: 100vh;
+  margin: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* 🎯 grafite nas laterais + foco no centro */
+  background:
+    radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.9) 80%),
+    url("https://images.openai.com/static-rsc-4/0mcGdsdzXZHgdVBYQ2Fe-QmnNBe5N4fWDB2GUBs3e9hHEQEGHAIJZUBiem_0UbCuajwWFpQv-dISo-KzySGoTx43JkYR1kMCtzk79N28fOBPNVVoPhuc5N0Y7bWNhD_GXAJngc3owAZEFkpNSF-HycBM_3Yy_OTLLoiridENgvZxMSCk9sV-Zj78wB-6xMt5?purpose=fullsize") no-repeat center/cover;
+}
+
+section {
+  background: rgba(0,0,0,0.8);
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+}
+
+input {
+  padding: 10px;
+  margin-top: 10px;
+  width: 80%;
+  text-align: center;
+}
+
+button {
+  margin: 5px;
+  padding: 10px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+}
+
+#palavra {
+  font-size: 28px;
+  letter-spacing: 5px;
+  margin: 15px 0;
+}
+
+#mensagem {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.acerto {
+  color: lime;
+  animation: piscar 0.3s;
+}
+
+.erro {
+  color: red;
+  animation: tremer 0.3s;
+}
+
+@keyframes piscar {
+  50% { transform: scale(1.2); }
+}
+
+@keyframes tremer {
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+}
+
